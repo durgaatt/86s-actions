@@ -17,7 +17,6 @@ jobs:
         run: echo "Build completed successfully"
 
   test:
-    needs: build
     runs-on: ubuntu-latest
 
     steps:
@@ -28,7 +27,7 @@ jobs:
         run: echo "All test cases passed"
 
   deploy:
-    needs: test
+    needs: [build, test]
     runs-on: ubuntu-latest
 
     steps:
