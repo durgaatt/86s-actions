@@ -1,3 +1,4 @@
+
 name: Manual Workflow with Inputs
 
 on:
@@ -36,11 +37,18 @@ jobs:
 
     steps:
       - name: Print Username
-        run: echo "Welcome ${{ inputs.username }}"
+        run: |
+          echo "Welcome ${{ inputs.username }}"
 
       - name: Print Environment
-        run: echo "Environment: ${{ inputs.environment }}"
+        run: |
+          echo "Environment: ${{ inputs.environment }}"
 
       - name: Print Application
-        run: echo "Application: ${{ inputs.application }}"
+        run: |
+          echo "Application: ${{ inputs.application }}"
+
+      - name: Print Message
+        run: |
+          echo "Message: ${{ inputs.message }}"
 
