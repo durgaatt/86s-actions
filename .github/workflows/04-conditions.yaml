@@ -1,0 +1,49 @@
+
+name: Conditional CI CD Pipeline
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build Application
+        run: echo "Application build completed"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Tests
+        run: echo "All tests passed"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Application
+        run: echo "Application deployed"
+
+  failure-notification:
+    needs: [build, test, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Failure Message
+        run: echo "CI CD pipeline failed"
+
+  final-report:
+    needs: [build, test, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate Report
+        run: echo "Pipeline execution finished"
+
