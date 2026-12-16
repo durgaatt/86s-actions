@@ -1,0 +1,40 @@
+
+name: Multiple Jobs Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build Application
+        run: echo "Building application..."
+
+      - name: Build Completed
+        run: echo "Build completed successfully"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Test Cases
+        run: echo "Running test cases..."
+
+      - name: Test Completed
+        run: echo "All test cases passed"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy Application
+        run: echo "Deploying application..."
+
+      - name: Deployment Completed
+        run: echo "Application deployed successfully"
+
