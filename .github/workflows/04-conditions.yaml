@@ -27,7 +27,9 @@ jobs:
 
     steps:
       - name: Deploy Application
-        run: echo "Application deployed"
+        run: |
+          echo "Application deployed"
+          exit 1
 
   failure-notification:
     needs: [build, test, deploy]
