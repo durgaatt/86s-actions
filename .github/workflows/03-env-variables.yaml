@@ -29,6 +29,12 @@ jobs:
         run: |
           echo "access_key: ${{ secrets.AWS_ACCESS_KEY }}"
           echo "secret_key: ${{ secrets.AWS_SECRET_KEY }}"
+
+      - name: Print GitHub Information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Actor: ${{ github.actor }}"
           #  dump-env:
           #    runs-on: ubuntu-latest
           #    steps:
