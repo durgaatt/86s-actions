@@ -31,6 +31,12 @@ on:
         type: string
         default: "Hello DevOps"
 
+      appversion:
+        description: "Enter app Version"
+        required: true
+        type: float
+
+
 jobs:
   print-inputs:
     runs-on: ubuntu-latest
@@ -51,4 +57,8 @@ jobs:
       - name: Print Message
         run: |
           echo "Message: ${{ inputs.message }}"
+
+      - name: Print App Version
+        run: |
+          echo "AppVersion: ${{ inputs.appversion }}"
 
