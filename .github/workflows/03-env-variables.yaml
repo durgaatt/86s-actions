@@ -28,4 +28,8 @@ jobs:
           echo "Application: $APP_NAME"
           echo "Version: $VERSION"
           echo "Environment: $ENVIRONMENT"
-
+  dump-env:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print all environment variables (Linux/macOS)
+        run: env | sort
