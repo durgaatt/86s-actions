@@ -25,11 +25,10 @@ jobs:
       - name: Print Environment
         run: echo "Environment is ${{ vars.ENVIRONMENT }}"
 
-      - name: Print All Variables
+      - name: Print Secrets
         run: |
-          echo "Application: $APP_NAME"
-          echo "Version: $VERSION"
-          echo "Environment: $ENVIRONMENT"
+          echo "access_key: ${{ secrets.AWS_ACCESS_KEY }}"
+          echo "secret_key: ${{ secrets.AWS_SECRET_KEY }}"
           #  dump-env:
           #    runs-on: ubuntu-latest
           #    steps:
