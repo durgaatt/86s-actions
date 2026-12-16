@@ -1,0 +1,31 @@
+
+name: Environment Variables Demo
+
+on:
+  workflow_dispatch:
+
+env:
+  APP_NAME: roboshop
+  VERSION: v1.0
+  ENVIRONMENT: dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Application
+        run: echo "Application is $APP_NAME"
+
+      - name: Print Version
+        run: echo "Version is $VERSION"
+
+      - name: Print Environment
+        run: echo "Environment is $ENVIRONMENT"
+
+      - name: Print All Variables
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Version: $VERSION"
+          echo "Environment: $ENVIRONMENT"
+
