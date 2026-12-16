@@ -1,0 +1,46 @@
+name: Manual Workflow with Inputs
+
+on:
+  workflow_dispatch:
+    inputs:
+      username:
+        description: "Enter your name"
+        required: true
+        type: string
+        default: "Durga"
+
+      environment:
+        description: "Select environment"
+        required: true
+        type: choice
+        options:
+          - Dev
+          - QA
+          - Prod
+
+      application:
+        description: "Enter application name"
+        required: true
+        type: string
+        default: "Roboshop"
+
+      message:
+        description: "Enter your message"
+        required: true
+        type: string
+        default: "Hello DevOps"
+
+jobs:
+  print-inputs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Username
+        run: echo "Welcome ${{ inputs.username }}"
+
+      - name: Print Environment
+        run: echo "Environment: ${{ inputs.environment }}"
+
+      - name: Print Application
+        run: echo "Application: ${{ inputs.application }}"
+
