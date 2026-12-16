@@ -29,7 +29,6 @@ jobs:
       - name: Deploy Application
         run: |
           echo "Application deployed"
-          exit 1
 
   failure-notification:
     needs: [build, test, deploy]
