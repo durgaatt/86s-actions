@@ -15,21 +15,23 @@ jobs:
 
     steps:
       - name: Print Application
-        run: echo "Application is $APP_NAME"
+        run: |
+          echo "Application is ${{ vars.APP_NAME }}"
 
-      - name: Print Version
-        run: echo "Version is $VERSION"
+      - name: Print AWS Region
+        run: |
+          echo "aws region is ${{ vars.AWS_REGION }}"
 
       - name: Print Environment
-        run: echo "Environment is $ENVIRONMENT"
+        run: echo "Environment is ${{ vars.ENVIRONMENT }}"
 
       - name: Print All Variables
         run: |
           echo "Application: $APP_NAME"
           echo "Version: $VERSION"
           echo "Environment: $ENVIRONMENT"
-  dump-env:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print all environment variables (Linux/macOS)
-        run: env | sort
+          #  dump-env:
+          #    runs-on: ubuntu-latest
+          #    steps:
+          #      - name: Print all environment variables (Linux/macOS)
+          #        run: env | sort
