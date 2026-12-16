@@ -1,0 +1,10 @@
+{
+  "name": "github-actions-demo",
+  "version": "1.0.0",
+  "description": "GitHub Actions learning project",
+  "scripts": {
+    "test": "node --test",
+    "build": "node -e \"console.log('Application build successful')\""
+  }
+}
+
