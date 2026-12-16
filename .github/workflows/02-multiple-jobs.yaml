@@ -26,8 +26,18 @@ jobs:
       - name: Test Completed
         run: echo "All test cases passed"
 
+  security:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Security Scan
+        run: echo "Running Security Scan..."
+
+      - name: Security scan Completed
+        run: echo "All Security Scans passed"
+
   deploy:
-    needs: [build, test]
+    needs: [build, test, security]
     runs-on: ubuntu-latest
 
     steps:
