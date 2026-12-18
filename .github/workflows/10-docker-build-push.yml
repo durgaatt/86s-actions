@@ -33,6 +33,7 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          file: ./Dockerfile
           push: true
           tags: |
             durgaatt/nginxserver:${{ steps.tag.outputs.image_tag }}
