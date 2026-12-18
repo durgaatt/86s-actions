@@ -42,3 +42,4 @@ jobs:
         run: |
           echo "Docker image pushed successfully"
           echo "Image: durgaatt/nginxserver:${{ steps.tag.outputs.image_tag }}"
+
