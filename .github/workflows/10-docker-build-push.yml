@@ -1,0 +1,44 @@
+name: Docker Build and Push
+
+on:
+  workflow_dispatch:
+    #push:
+    #  branches:
+    #  - main
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Generate Image Tag
+        id: tag
+        run: |
+          IMAGE_TAG=$(git rev-parse --short HEAD)
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            durgaatt/nginxserver:${{ steps.tag.outputs.image_tag }}
+            durgaatt/nginxserver:latest
+
+      - name: Print Image Details
+        run: |
+          echo "Docker image pushed successfully"
+          echo "Image: durgaatt/nginxserver:${{ steps.tag.outputs.image_tag }}"
