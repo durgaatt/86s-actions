@@ -29,19 +29,19 @@ jobs:
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Debug Workspace
-        run: |
-          echo "Current directory:"
-          pwd
+      # - name: Debug Workspace
+      #   run: |
+      #     echo "Current directory:"
+      #     pwd
 
-          echo "Repository files:"
-          ls -la
+      #     echo "Repository files:"
+      #     ls -la
 
-          echo "Dockerfile:"
-          ls -l Dockerfile || true
+      #     echo "Dockerfile:"
+      #     ls -l Dockerfile || true
 
-          echo "Git commit:"
-          git log -1 --oneline
+      #     echo "Git commit:"
+      #     git log -1 --oneline
 
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v6
